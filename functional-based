@@ -1,0 +1,90 @@
+import React from 'react'
+
+function Child(props) {
+    let {studentname,rollno,isLoggedIn,obj}=props
+  return (
+    <>
+    <h1>
+        Child jsx
+    </h1>
+    <h1>Student name: {studentname}</h1>
+    <h1>Student RollNo: {rollno}</h1>
+    <h1>Is logged in : {isLoggedIn ? "Active" : "Inactive"}</h1>
+    <h1>Course details</h1>
+    <h3>Course Name : {obj.cname}</h3>
+    <h3>Course Fee : {obj.fee}</h3>
+    <button onClick={props.sendFun}>Click</button>
+    </>
+  )
+}
+export default Child;
+
+
+
+import React from 'react'
+import Child from './Child';
+ function Parent() {
+  return (
+    <div>
+        <h1>This is parent component</h1>
+        <Child studentname="Roshni"
+        age={20}
+        rollno = {123}
+        isLoggedIn={false}
+        obj={{cname:"java", fee:30000}}
+        sendFun={()=> alert("i am from parent")}
+        />
+    </div>
+  )
+}
+export default Parent;
+
+***********************************************************************************************8
+import React from 'react'
+import Child from './Child';
+ function Parent() {
+  return (
+    <div>
+      <h1>This is parent component</h1>
+      <Child 
+       name="Mobile"
+       price={30000}
+       quant={23}
+      />
+      <Child 
+       name="Laptop"
+       price={45000}
+       quant={13}
+      />
+    </div>
+  )
+}
+export default Parent;
+
+
+
+
+
+
+
+
+
+import React from 'react'
+
+function Child(props) {
+    let {studentname,rollno,isLoggedIn,obj}=props
+  return (
+    <>
+    <h1>
+        Child jsx
+    </h1>
+    <h2>Product details</h2>
+    <h4>Product Name:{props.name}</h4>
+    <h4>Product Price : {props.price}</h4>
+    <h4>Product Quantity:{props.quant}</h4>
+    
+    </>
+  )
+}
+export default Child;
+
